@@ -103,7 +103,22 @@ APR_DECLARE(apr_status_t) apr_os_uuid_get(unsigned char *uuid_data)
 
     return APR_SUCCESS;
 }
-#endif 
+
+#else
+
+/* configure set APR_HAS_OS_UUID in apr.h, so callers such as apr-util's
+ * apr_uuid_get() reference this function, but neither uuid_create() nor
+ * uuid_generate() is available to this build (HAVE_UUID_CREATE and
+ * HAVE_UUID_GENERATE are both unset).  Without a definition here linking
+ * fails with an undefined reference to apr_os_uuid_get.  Report failure
+ * instead; apr_uuid_get() then uses its own generator.
+ */
+APR_DECLARE(apr_status_t) apr_os_uuid_get(unsigned char *uuid_data)
+{
+    return APR_ENOTIMPL;
+}
+
+#endif
 
 #endif /* APR_HAS_OS_UUID */
 
