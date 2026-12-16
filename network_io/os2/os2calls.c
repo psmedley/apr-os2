@@ -65,58 +65,58 @@ static int os2_fn_link()
         rc = DosQueryProcAddr(hSO32DLL, 0, "SOCKET", (PFN *)&pfn_socket);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "SELECT", &apr_os2_select);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "SELECT", (PFN *)&apr_os2_select);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "SOCK_ERRNO", &apr_os2_sock_errno);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "SOCK_ERRNO", (PFN *)&apr_os2_sock_errno);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "ACCEPT", &apr_os2_accept);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "ACCEPT", (PFN *)&apr_os2_accept);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "BIND", &apr_os2_bind);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "BIND", (PFN *)&apr_os2_bind);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "CONNECT", &apr_os2_connect);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "CONNECT", (PFN *)&apr_os2_connect);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "GETPEERNAME", &apr_os2_getpeername);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "GETPEERNAME", (PFN *)&apr_os2_getpeername);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "GETSOCKNAME", &apr_os2_getsockname);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "GETSOCKNAME", (PFN *)&apr_os2_getsockname);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "GETSOCKOPT", &apr_os2_getsockopt);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "GETSOCKOPT", (PFN *)&apr_os2_getsockopt);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "IOCTL", &apr_os2_ioctl);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "IOCTL", (PFN *)&apr_os2_ioctl);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "LISTEN", &apr_os2_listen);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "LISTEN", (PFN *)&apr_os2_listen);
 
         if (!rc)
             rc = DosQueryProcAddr(hSO32DLL, 0, "RECV", (PFN *) &apr_os2_recv);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "SEND", &apr_os2_send);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "SEND", (PFN *)&apr_os2_send);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "SETSOCKOPT", &apr_os2_setsockopt);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "SETSOCKOPT", (PFN *)&apr_os2_setsockopt);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "SHUTDOWN", &apr_os2_shutdown);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "SHUTDOWN", (PFN *)&apr_os2_shutdown);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "SOCLOSE", &apr_os2_soclose);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "SOCLOSE", (PFN *)&apr_os2_soclose);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "WRITEV", &apr_os2_writev);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "WRITEV", (PFN *)&apr_os2_writev);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "SENDTO", &apr_os2_sendto);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "SENDTO", (PFN *)&apr_os2_sendto);
 
         if (!rc)
-            rc = DosQueryProcAddr(hSO32DLL, 0, "RECVFROM", &apr_os2_recvfrom);
+            rc = DosQueryProcAddr(hSO32DLL, 0, "RECVFROM", (PFN *)&apr_os2_recvfrom);
 
         if (rc) {
             DosExitCritSec();
@@ -154,58 +154,58 @@ static int os2_fn_link()
         rc = DosQueryProcAddr(hTCPIP32, 0, "SOCKET", (PFN *)&pfn_socket);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "OS2_SELECT", &apr_os2_select);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "OS2_SELECT", (PFN *)&apr_os2_select);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "SOCK_ERRNO", &apr_os2_sock_errno);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "SOCK_ERRNO", (PFN *)&apr_os2_sock_errno);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "ACCEPT", &apr_os2_accept);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "ACCEPT", (PFN *)&apr_os2_accept);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "BIND", &apr_os2_bind);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "BIND", (PFN *)&apr_os2_bind);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "CONNECT", &apr_os2_connect);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "CONNECT", (PFN *)&apr_os2_connect);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "GETPEERNAME", &apr_os2_getpeername);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "GETPEERNAME", (PFN *)&apr_os2_getpeername);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "GETSOCKNAME", &apr_os2_getsockname);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "GETSOCKNAME", (PFN *)&apr_os2_getsockname);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "GETSOCKOPT", &apr_os2_getsockopt);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "GETSOCKOPT", (PFN *)&apr_os2_getsockopt);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "IOCTL", &apr_os2_ioctl);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "IOCTL", (PFN *)&apr_os2_ioctl);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "LISTEN", &apr_os2_listen);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "LISTEN", (PFN *)&apr_os2_listen);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "RECV", &apr_os2_recv);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "RECV", (PFN *)&apr_os2_recv);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "SEND", &apr_os2_send);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "SEND", (PFN *)&apr_os2_send);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "SETSOCKOPT", &apr_os2_setsockopt);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "SETSOCKOPT", (PFN *)&apr_os2_setsockopt);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "SHUTDOWN", &apr_os2_shutdown);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "SHUTDOWN", (PFN *)&apr_os2_shutdown);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "SOCLOSE", &apr_os2_soclose);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "SOCLOSE", (PFN *)&apr_os2_soclose);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "WRITEV", &apr_os2_writev);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "WRITEV", (PFN *)&apr_os2_writev);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "SENDTO", &apr_os2_sendto);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "SENDTO", (PFN *)&apr_os2_sendto);
 
         if (!rc)
-            rc = DosQueryProcAddr(hTCPIP32, 0, "RECVFROM", &apr_os2_recvfrom);
+            rc = DosQueryProcAddr(hTCPIP32, 0, "RECVFROM", (PFN *)&apr_os2_recvfrom);
 
         if (rc) {
             DosExitCritSec();
