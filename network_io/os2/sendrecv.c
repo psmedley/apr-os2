@@ -45,6 +45,12 @@ APR_DECLARE(apr_status_t) apr_socket_send(apr_socket_t *sock, const char *buf,
                 err = sock_errno();
 
                 if (rv == 0) {
+                    /* Zero timeout means non-blocking: report "would block"
+                     * (APR_STATUS_IS_EAGAIN) as the Unix code does, not a
+                     * timeout, so the caller can poll and retry.
+                     */
+                    if (sock->timeout == 0)
+                        return APR_OS2_STATUS(SOCEWOULDBLOCK);
                     return APR_TIMEUP;
 		}
                 if (err == SOCEINTR)
@@ -157,6 +163,14 @@ APR_DECLARE(apr_status_t) apr_socket_sendv(apr_socket_t *sock,
                 err = sock_errno();
 
                 if (rv == 0) {
+                    /* Zero timeout means non-blocking (httpd's core output
+                     * filter writes this way and polls itself on EAGAIN):
+                     * report "would block" at once.  Sleeping 100ms here
+                     * every time the send buffer filled capped a download
+                     * at roughly one socket buffer per 100ms.
+                     */
+                    if (sock->timeout == 0)
+                        return APR_OS2_STATUS(SOCEWOULDBLOCK);
 		    if (err == SOCEWOULDBLOCK && ++retries < 10) {
 		      apr_sleep(100 * 1000);        /* 100 mSec */
 		      continue;			/* Retry select */
@@ -173,8 +187,12 @@ APR_DECLARE(apr_status_t) apr_socket_sendv(apr_socket_t *sock,
 
         rv = writev(sock->socketdes, tmpvec, nv_tosend);
         err = rv < 0 ? sock_errno() : 0;
-        /* 2015-02-06 SHL Allow SOCENOBUFS and delay if out of resources */
-        if (err == SOCEWOULDBLOCK || err == SOCENOBUFS)
+        /* 2015-02-06 SHL Allow SOCENOBUFS and delay if out of resources.
+         * SOCEWOULDBLOCK needs no delay: the select() at the top of the
+         * loop waits until the socket is writable (or returns at once,
+         * with a zero timeout).
+         */
+        if (err == SOCENOBUFS)
           apr_sleep(100 * 1000);        /* 100 mSec */
     } while (err == SOCEINTR || err == SOCEWOULDBLOCK || err == SOCENOBUFS);
 
